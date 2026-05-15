@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celestial Grimoire Gacha</title>
+
+  <!-- Fuentes: Cinzel (títulos/nombres) + Crimson Pro (texto general) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── Barra de navegación ── -->
+  <nav>
+    <div class="nav-logo">✦ Celestial Grimoire</div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Entries</a>
+      <a href="#">Index</a>
+    </div>
+  </nav>
+
+  <!-- ── Encabezado principal ── -->
+  <div class="hero">
+    <h1>Celestial Grimoire Gacha</h1>
+    <p>Roll your fate from 1,570 entries across 16 archetypes</p>
+  </div>
+
+  <!-- ── Ruleta de cartas ── -->
+  <div class="reel-container">
+    <div class="reel-outer" id="reelOuter">
+      <!-- Las cartas se generan dinámicamente por gacha.js -->
+      <div class="reel-track" id="reelTrack"></div>
+      <!-- Marco dorado que señala la carta central -->
+      <div class="reel-indicator"></div>
+    </div>
+  </div>
+
+  <!-- ── Información del pool activo ── -->
+  <div class="pool-info">
+    Pool: <span id="poolCount">—</span> entries
+    &nbsp;|&nbsp;
+    Filter: <span id="filterDesc">All rarities, All categories</span>
+  </div>
+
+  <!-- ── Filtros y botón Roll ── -->
+  <div class="controls">
+
+    <div class="filter-group">
+      <label for="catFilter">Category</label>
+      <select id="catFilter">
+        <!-- Las opciones se generan dinámicamente por gacha.js -->
+        <option value="all">All Categories</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="minRarity">Min Rarity</label>
+      <select id="minRarity">
+        <option value="0">Common+</option>
+        <option value="1">Uncommon+</option>
+        <option value="2">Rare+</option>
+        <option value="3">Epic+</option>
+        <option value="4">Legendary+</option>
+        <option value="5">Mythic only</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="maxCp">Max CP</label>
+      <select id="maxCp">
+        <option value="9999">Cualquier precio</option>
+        <option value="0">Solo gratuitos (0 CP)</option>
+        <option value="100">Hasta 100 CP</option>
+        <option value="200">Hasta 200 CP</option>
+        <option value="400">Hasta 400 CP</option>
+        <option value="600">Hasta 600 CP</option>
+      </select>
+    </div>
+
+    <!-- onclick llama a startRoll() definida en gacha.js -->
+    <button class="roll-btn" id="rollBtn" onclick="startRoll()">
+      ⟳ Roll
+    </button>
+
+  </div>
+
+  <!-- ── Panel de resultado ── -->
+  <div class="result-panel">
+    <div class="result-box empty" id="resultBox">
+      <!-- Estado inicial; se reemplaza por gacha.js al rodar -->
+      <div class="empty-msg">✦ Press Roll to receive your fate ✦</div>
+    </div>
+  </div>
+
+  <!-- Lógica principal (debe ir al final para que el DOM exista) -->
+  <script src="gacha.js"></script>
+
+</body>
+</html>
